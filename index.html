@@ -312,11 +312,235 @@
             transition: transform .08s ease, box-shadow .08s ease;
         }
         .btn-close:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(160, 20, 110, .9); }
+
+        /* ---------- Экраны ---------- */
+        .screen { animation: fadeSlide .3s ease both; }
+        .screen.hidden { display: none; }
+        .main-screen {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 100%;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-btn {
+            background: none; border: none;
+            color: var(--cyan);
+            font-size: 16px; font-weight: 800;
+            cursor: pointer;
+            padding: 4px 0 16px;
+            text-shadow: 0 0 10px rgba(0, 240, 255, .5);
+        }
+        .back-btn:active { transform: scale(.96); }
+
+        .screen-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin: 0 0 6px;
+            text-shadow: 0 0 16px rgba(0, 240, 255, .55);
+        }
+        .screen-subtitle {
+            text-align: center;
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin: 0 0 26px;
+        }
+
+        /* ---------- Кнопка перехода к обучению ---------- */
+        .btn-learn {
+            display: block;
+            width: 100%;
+            padding: 18px 16px;
+            margin-top: 14px;
+            border: 2px solid var(--magenta);
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(255, 46, 196, .25), rgba(123, 47, 255, .30));
+            color: #fff;
+            font-size: 19px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 5px 0 rgba(160, 20, 110, .9), 0 0 22px rgba(255, 46, 196, .35);
+            text-shadow: 0 0 12px rgba(255, 46, 196, .7);
+            transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+        }
+        .btn-learn:hover { filter: brightness(1.15); }
+        .btn-learn:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(160, 20, 110, .9); }
+
+        /* ---------- Карта курса (змейка) ---------- */
+        .lessons-path {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+            padding: 8px 0 18px;
+        }
+        .lessons-path::before {
+            content: "";
+            position: absolute;
+            top: 16px; bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 4px dashed rgba(0, 240, 255, .32);
+        }
+
+        .lesson-step {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 180px;
+            text-align: center;
+        }
+
+        .lesson-node {
+            width: 82px; height: 82px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            font-weight: 900;
+            color: #fff;
+            cursor: pointer;
+            transition: transform .1s ease, filter .15s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .lesson-node:active { transform: translateY(4px) scale(.96); }
+
+        .lesson-node.completed {
+            background: linear-gradient(180deg, #8bf53a, #58cc02);
+            border: 3px solid #c9ff9e;
+            box-shadow: 0 6px 0 #58a700, 0 0 24px rgba(88, 204, 2, .5);
+            text-shadow: 0 2px 4px rgba(0,0,0,.3);
+        }
+
+        .lesson-node.available {
+            background: linear-gradient(180deg, #4fd2ff, #1cb0f6);
+            border: 3px solid #b3efff;
+            text-shadow: 0 2px 6px rgba(0,0,0,.35);
+            animation: pulseBlue 1.4s ease-out infinite;
+        }
+        @keyframes pulseBlue {
+            0% { box-shadow: 0 6px 0 #1899d6, 0 0 0 0 rgba(28, 176, 246, .55); }
+            70% { box-shadow: 0 6px 0 #1899d6, 0 0 0 24px rgba(28, 176, 246, 0); }
+            100% { box-shadow: 0 6px 0 #1899d6, 0 0 0 0 rgba(28, 176, 246, 0); }
+        }
+
+        .lesson-node.locked {
+            background: linear-gradient(180deg, #2b3147, #1c2133);
+            border: 3px solid #414c68;
+            box-shadow: 0 6px 0 #12151f;
+            color: #8a93b8;
+            cursor: not-allowed;
+            font-size: 28px;
+        }
+
+        .lesson-label {
+            margin-top: 10px;
+            max-width: 180px;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.3;
+            color: var(--text);
+            text-shadow: 0 2px 8px rgba(0,0,0,.6);
+        }
+        .lesson-label.locked { color: var(--muted); }
+
+        .map-status {
+            text-align: center;
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        /* ---------- Экран урока и теста ---------- */
+        .lesson-title {
+            font-size: 23px;
+            font-weight: 900;
+            margin: 0 0 14px;
+            text-shadow: 0 0 12px rgba(0, 240, 255, .45);
+        }
+        .lesson-content-text {
+            white-space: pre-line;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text);
+            margin: 0;
+        }
+
+        .quiz-question {
+            font-size: 19px;
+            font-weight: 900;
+            line-height: 1.4;
+            margin: 0 0 20px;
+        }
+
+        .answer-btn {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            width: 100%;
+            padding: 15px 16px;
+            margin-bottom: 12px;
+            background: rgba(10, 10, 24, .65);
+            border: 2px solid rgba(0, 240, 255, .28);
+            border-bottom-width: 5px;
+            border-radius: 16px;
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 800;
+            text-align: left;
+            cursor: pointer;
+            transition: transform .08s ease, border-color .15s ease, background .15s ease;
+        }
+        .answer-btn:hover { border-color: rgba(0, 240, 255, .6); }
+        .answer-btn:active { transform: translateY(3px); }
+        .answer-btn:disabled { pointer-events: none; }
+        .answer-btn .answer-num {
+            min-width: 32px; height: 32px;
+            border: 2px solid rgba(0, 240, 255, .35);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px;
+            color: var(--cyan);
+            flex: none;
+        }
+        .answer-btn.correct {
+            background: rgba(88, 204, 2, .20);
+            border-color: #58cc02;
+            color: #b8f28a;
+        }
+        .answer-btn.wrong {
+            background: rgba(255, 75, 75, .18);
+            border-color: #ff4b4b;
+            color: #ffb3b3;
+            animation: shake .35s ease;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-5px); }
+        }
     </style>
 </head>
 <body>
     <div class="wrap">
 
+      <section id="main-screen" class="screen main-screen">
         <!-- Шапка: аватарка и никнейм -->
         <header class="header">
             <div class="avatar">🥷</div>
@@ -355,7 +579,38 @@
         <div class="train-area">
             <button class="btn-train" id="train-btn">ТРЕНИРОВАТЬСЯ</button>
             <p class="train-cost">Стоимость: <b>−10 энергии</b> · Награда: <b>+50 XP</b></p>
+            <button class="btn-learn" id="go-to-lessons-btn">Перейти к обучению</button>
         </div>
+      </section>
+
+      <!-- Экран: Карта курса -->
+      <section id="map-screen" class="screen hidden">
+          <button class="back-btn" id="map-back-btn">← Профиль</button>
+          <h1 class="screen-title">Карта курса</h1>
+          <p class="screen-subtitle">Сфера: Искусственный интеллект (AI)</p>
+          <div class="lessons-path" id="lessons-path"></div>
+          <p class="map-status" id="lessons-status">Загружаем уроки…</p>
+      </section>
+
+      <!-- Экран: Урок -->
+      <section id="lesson-screen" class="screen hidden">
+          <button class="back-btn" id="lesson-back-btn">← К карте курса</button>
+          <div class="stats-card">
+              <h2 class="lesson-title" id="lesson-title">Урок</h2>
+              <p class="lesson-content-text" id="lesson-content"></p>
+          </div>
+          <button class="btn-learn" id="start-test-btn">Пройти тест</button>
+      </section>
+
+      <!-- Экран: Тест по уроку -->
+      <section id="quiz-screen" class="screen hidden">
+          <button class="back-btn" id="quiz-back-btn">← К карте курса</button>
+          <div class="stats-card">
+              <h2 class="lesson-title" id="quiz-lesson-title"></h2>
+              <p class="quiz-question" id="quiz-question"></p>
+              <div id="quiz-options"></div>
+          </div>
+      </section>
 
     </div>
 
@@ -409,6 +664,33 @@
         const popupSubEl = document.getElementById('popup-sub');
         const trainBtn = document.getElementById('train-btn');
 
+        // Экраны
+        const mainScreen = document.getElementById('main-screen');
+        const mapScreen = document.getElementById('map-screen');
+        const lessonScreen = document.getElementById('lesson-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const lessonsPathEl = document.getElementById('lessons-path');
+        const lessonsStatusEl = document.getElementById('lessons-status');
+        const lessonTitleEl = document.getElementById('lesson-title');
+        const lessonContentEl = document.getElementById('lesson-content');
+        const quizLessonTitleEl = document.getElementById('quiz-lesson-title');
+        const quizQuestionEl = document.getElementById('quiz-question');
+        const quizOptionsEl = document.getElementById('quiz-options');
+
+        let lessons = [];
+        let currentLesson = null;
+        let popupTimer = null;
+        let popupOnClose = null;
+
+        function showScreen(screen) {
+            [mainScreen, mapScreen, lessonScreen, quizScreen].forEach(s => {
+                s.classList.toggle('hidden', s !== screen);
+            });
+            screen.style.animation = 'none';
+            void screen.offsetWidth;
+            screen.style.animation = '';
+        }
+
         nicknameEl.innerText = userName;
 
         function renderStats() {
@@ -435,15 +717,23 @@
             renderStats();
         }
 
-        function showPopup(emoji, text, sub) {
+        function showPopup(emoji, text, sub, onClose = null) {
             popupEmojiEl.innerText = emoji;
             popupTextEl.innerText = text;
             popupSubEl.innerText = sub;
+            popupOnClose = onClose;
             overlayEl.classList.add('show');
         }
 
         function hidePopup() {
             overlayEl.classList.remove('show');
+            if (popupTimer) {
+                clearTimeout(popupTimer);
+                popupTimer = null;
+            }
+            const cb = popupOnClose;
+            popupOnClose = null;
+            if (cb) cb();
         }
 
         // Тренировка: цифры на экране берём только из ответа сервера
@@ -475,6 +765,160 @@
                 trainBtn.disabled = false;
             }
         });
+
+        // ---------- Карта курса ----------
+        function renderLessons() {
+            lessonsPathEl.innerHTML = '';
+            const firstIncompleteIndex = lessons.findIndex(lesson => !lesson.is_completed);
+            const offsets = [-58, 58, 58, -58]; // змейка: влево-вправо по дорожке
+
+            lessons.forEach((lesson, idx) => {
+                const isCompleted = !!lesson.is_completed;
+                const isAvailable = idx === firstIncompleteIndex;
+                const isLocked = !isCompleted && !isAvailable;
+
+                const step = document.createElement('div');
+                step.className = 'lesson-step';
+                step.style.transform = `translateX(${offsets[idx % offsets.length]}px)`;
+
+                const node = document.createElement('button');
+                node.type = 'button';
+                node.className = 'lesson-node ' + (isCompleted ? 'completed' : isAvailable ? 'available' : 'locked');
+                node.innerText = isCompleted ? '✓' : isLocked ? '🔒' : '▶';
+                node.setAttribute('aria-label', lesson.title || 'Урок');
+                node.addEventListener('click', () => {
+                    if (isLocked) {
+                        showPopup('🔒', 'Урок закрыт', 'Сначала пройди предыдущий урок');
+                        return;
+                    }
+                    openLesson(lesson);
+                });
+
+                const label = document.createElement('div');
+                label.className = 'lesson-label' + (isLocked ? ' locked' : '');
+                label.innerText = lesson.title || 'Урок';
+
+                step.appendChild(node);
+                step.appendChild(label);
+                lessonsPathEl.appendChild(step);
+            });
+        }
+
+        async function loadLessons() {
+            lessonsStatusEl.style.display = 'block';
+            lessonsStatusEl.innerText = 'Загружаем уроки…';
+            try {
+                const res = await fetch(API_URL + '/api/lessons?sphere_id=ai&user_id=' + userId);
+                const data = await res.json();
+                lessons = Array.isArray(data) ? data : (data.lessons || []);
+            } catch (e) {
+                console.error('Не удалось загрузить уроки:', e);
+                lessons = [];
+                lessonsStatusEl.innerText = 'Не удалось загрузить уроки. Попробуй позже.';
+                renderLessons();
+                return;
+            }
+            lessonsStatusEl.style.display = lessons.length ? 'none' : 'block';
+            if (!lessons.length) lessonsStatusEl.innerText = 'Уроки пока недоступны.';
+            renderLessons();
+        }
+
+        // ---------- Экран урока ----------
+        function openLesson(lesson) {
+            currentLesson = lesson;
+            lessonTitleEl.innerText = lesson.title || 'Урок';
+            lessonContentEl.innerText = lesson.content || '';
+            showScreen(lessonScreen);
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+        }
+
+        // ---------- Тест по уроку ----------
+        function openQuiz() {
+            if (!currentLesson) return;
+            quizLessonTitleEl.innerText = currentLesson.title || 'Тест';
+            quizQuestionEl.innerText = currentLesson.question || '';
+            quizOptionsEl.innerHTML = '';
+
+            let options = currentLesson.options || [];
+            if (typeof options === 'string') {
+                try { options = JSON.parse(options); } catch (e) { options = []; }
+            }
+
+            options.forEach((option, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'answer-btn';
+
+                const num = document.createElement('span');
+                num.className = 'answer-num';
+                num.innerText = idx + 1;
+
+                const text = document.createElement('span');
+                text.innerText = option;
+
+                btn.appendChild(num);
+                btn.appendChild(text);
+                btn.addEventListener('click', () => checkLessonAnswer(idx, btn));
+                quizOptionsEl.appendChild(btn);
+            });
+
+            showScreen(quizScreen);
+        }
+
+        async function checkLessonAnswer(selectedIndex, selectedBtn) {
+            if (!currentLesson) return;
+            const answerBtns = Array.from(quizOptionsEl.querySelectorAll('.answer-btn'));
+            answerBtns.forEach(b => b.disabled = true);
+            const correctBtn = answerBtns[currentLesson.correct_option];
+
+            if (selectedIndex === currentLesson.correct_option) {
+                selectedBtn.classList.add('correct');
+                if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+
+                try {
+                    const res = await fetch(API_URL + '/api/complete_lesson', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ user_id: userId, lesson_id: currentLesson.id })
+                    });
+                    const data = await res.json();
+                    if (data.status === 'ok') {
+                        if (data.xp !== undefined) xp = data.xp;
+                        if (data.level !== undefined) level = data.level;
+                    }
+                } catch (e) {
+                    console.error('Не удалось завершить урок на сервере:', e);
+                }
+
+                showPopup('🎉', 'Молодец!', '+50 XP ⭐', async () => {
+                    showScreen(mapScreen);
+                    await loadLessons();
+                    await loadProfile();
+                });
+                popupTimer = setTimeout(hidePopup, 1600);
+            } else {
+                selectedBtn.classList.add('wrong');
+                if (correctBtn) correctBtn.classList.add('correct');
+                if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+
+                showPopup('❌', 'Ошибка', 'Неправильный ответ', async () => {
+                    showScreen(mapScreen);
+                    await loadLessons();
+                });
+                popupTimer = setTimeout(hidePopup, 1500);
+            }
+        }
+
+        // ---------- Навигация между экранами ----------
+        document.getElementById('go-to-lessons-btn').addEventListener('click', () => {
+            showScreen(mapScreen);
+            loadLessons();
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+        });
+        document.getElementById('map-back-btn').addEventListener('click', () => showScreen(mainScreen));
+        document.getElementById('lesson-back-btn').addEventListener('click', () => showScreen(mapScreen));
+        document.getElementById('quiz-back-btn').addEventListener('click', () => showScreen(mapScreen));
+        document.getElementById('start-test-btn').addEventListener('click', openQuiz);
 
         document.getElementById('popup-close-btn').addEventListener('click', hidePopup);
         overlayEl.addEventListener('click', (e) => {
