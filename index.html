@@ -3,21 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduBot — Квиз</title>
+    <title>EduBot RPG — Тюряга</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         :root {
-            --bg: #131f24;
-            --card: #202f36;
-            --card-border: #37464f;
-            --text: #ffffff;
-            --muted: #afafaf;
-            --green: #58cc02;
-            --green-dark: #58a700;
-            --red: #ff4b4b;
-            --red-dark: #ea2b2b;
-            --blue: #1cb0f6;
-            --yellow: #ffc800;
+            --bg: #07070f;
+            --card: rgba(18, 18, 34, .88);
+            --cyan: #00f0ff;
+            --magenta: #ff2ec4;
+            --violet: #7b2fff;
+            --yellow: #ffe600;
+            --text: #eef2ff;
+            --muted: #8a93b8;
+            --line: rgba(0, 240, 255, .35);
         }
 
         * { box-sizing: border-box; }
@@ -25,448 +23,444 @@
         body {
             margin: 0;
             min-height: 100vh;
-            background: var(--bg);
+            background:
+                radial-gradient(700px 420px at 15% -5%, rgba(123, 47, 255, .38), transparent 60%),
+                radial-gradient(700px 420px at 90% 10%, rgba(0, 240, 255, .22), transparent 60%),
+                radial-gradient(600px 500px at 50% 110%, rgba(255, 46, 196, .20), transparent 60%),
+                var(--bg);
             color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            -webkit-user-select: none;
-            user-select: none;
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
             -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        /* Киберпанк-сетка на фоне */
+        body::before {
+            content: "";
+            position: fixed; inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 240, 255, .05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, .05) 1px, transparent 1px);
+            background-size: 34px 34px;
+            mask-image: linear-gradient(to bottom, black, transparent 85%);
+            -webkit-mask-image: linear-gradient(to bottom, black, transparent 85%);
+            pointer-events: none;
         }
 
         .wrap {
+            position: relative;
             max-width: 480px;
             margin: 0 auto;
-            padding: 24px 20px 40px;
-            position: relative;
+            padding: 22px 18px 34px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
-        /* ---------- Экраны ---------- */
-        .screen { animation: fadeSlide .3s ease both; }
-        .screen.hidden { display: none; }
-
-        @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(14px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ---------- Профиль ---------- */
-        .topbar {
+        /* ---------- Шапка: аватар + ник ---------- */
+        .header {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 28px;
-        }
-        .logo { font-size: 28px; font-weight: 900; letter-spacing: .5px; }
-        .logo span { color: var(--green); }
-
-        .xp-pill {
-            margin-left: auto;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--card);
-            border: 2px solid var(--card-border);
-            border-radius: 999px;
-            padding: 6px 14px;
-            font-weight: 800;
-            color: var(--yellow);
-            font-size: 16px;
-        }
-
-        .profile-card {
-            background: var(--card);
-            border: 2px solid var(--card-border);
-            border-bottom-width: 6px;
-            border-radius: 24px;
-            padding: 28px 22px;
-            text-align: center;
+            gap: 14px;
             margin-bottom: 22px;
         }
 
         .avatar {
-            width: 96px; height: 96px;
-            margin: 0 auto 16px;
-            border-radius: 50%;
-            background: linear-gradient(145deg, var(--blue), var(--green));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 52px;
-            box-shadow: 0 8px 24px rgba(88, 204, 2, .35);
+            width: 64px; height: 64px; flex: none;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #141428, #241243);
+            border: 2px solid var(--cyan);
+            box-shadow: 0 0 18px rgba(0, 240, 255, .45), inset 0 0 14px rgba(0, 240, 255, .18);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 36px;
         }
 
-        .user-name { font-size: 24px; font-weight: 900; margin: 0 0 6px; }
-        .user-sub { color: var(--muted); font-size: 14px; font-weight: 700; margin: 0 0 20px; }
+        .nickname {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: .4px;
+            text-shadow: 0 0 14px rgba(0, 240, 255, .5);
+            margin: 0;
+        }
 
-        .xp-label {
-            font-size: 13px; font-weight: 800;
+        .subnick {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin: 3px 0 0;
+        }
+
+        .online-dot {
+            margin-left: auto;
+            display: flex; align-items: center; gap: 7px;
+            color: #4dff9d;
+            font-size: 12px; font-weight: 800; letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .online-dot::before {
+            content: "";
+            width: 9px; height: 9px; border-radius: 50%;
+            background: #4dff9d;
+            box-shadow: 0 0 10px #4dff9d;
+            animation: blink 1.6s infinite;
+        }
+        @keyframes blink { 50% { opacity: .35; } }
+
+        /* ---------- Карточка статистики ---------- */
+        .stats-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 24px 20px 20px;
+            box-shadow:
+                0 0 0 1px rgba(255, 46, 196, .12),
+                0 18px 40px rgba(0, 0, 0, .55),
+                0 0 26px rgba(0, 240, 255, .14);
+            backdrop-filter: blur(6px);
+            margin-bottom: 18px;
+        }
+
+        .rpg-title {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--magenta);
+            text-shadow: 0 0 12px rgba(255, 46, 196, .65);
+            margin: 0 0 18px;
+        }
+
+        .stat-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding: 10px 2px;
+            border-bottom: 1px dashed rgba(138, 147, 184, .25);
+        }
+        .stat-row:last-of-type { border-bottom: none; }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--cyan);
+            text-shadow: 0 0 12px rgba(0, 240, 255, .55);
+        }
+        .stat-value.xp { color: var(--yellow); text-shadow: 0 0 12px rgba(255, 230, 0, .5); }
+
+        /* ---------- Полоса энергии ---------- */
+        .energy-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin: 20px 0 9px;
+        }
+        .energy-label {
+            font-size: 13px; font-weight: 900;
             letter-spacing: 2px; text-transform: uppercase;
             color: var(--muted);
         }
-        .xp-value {
-            font-size: 56px; font-weight: 900;
-            color: var(--yellow);
-            line-height: 1.1;
-            text-shadow: 0 4px 0 rgba(0,0,0,.25);
+        .energy-text {
+            font-size: 17px; font-weight: 900;
+            color: var(--cyan);
+            text-shadow: 0 0 10px rgba(0, 240, 255, .55);
         }
 
-        .progress-track {
-            height: 16px;
-            background: #131f24;
-            border: 2px solid var(--card-border);
+        .energy-track {
+            height: 22px;
             border-radius: 999px;
+            background: #0b0b18;
+            border: 1px solid var(--line);
+            box-shadow: inset 0 2px 8px rgba(0,0,0,.8), 0 0 14px rgba(0, 240, 255, .12);
             overflow: hidden;
-            margin-top: 16px;
-        }
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--green-dark), var(--green));
-            border-radius: 999px;
-            transition: width .6s ease;
+            position: relative;
         }
 
-        /* ---------- Кнопки в стиле Duolingo ---------- */
-        .btn-green {
+        .energy-fill {
+            height: 100%;
+            width: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--violet), var(--magenta), var(--cyan));
+            background-size: 200% 100%;
+            box-shadow: 0 0 16px rgba(255, 46, 196, .55);
+            transition: width .45s ease;
+        }
+
+        .energy-fill.low {
+            background: linear-gradient(90deg, #b3122e, #ff4b4b, #ff8a3d);
+            box-shadow: 0 0 16px rgba(255, 75, 75, .6);
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            margin: 14px 6px 0;
+            line-height: 1.45;
+        }
+
+        /* ---------- Огромная кнопка тренировки ---------- */
+        .train-area { margin-top: auto; }
+
+        .btn-train {
             display: block;
             width: 100%;
-            padding: 16px;
-            border: none;
-            border-radius: 16px;
-            background: var(--green);
+            padding: 22px 16px;
+            border: 2px solid var(--cyan);
+            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(0, 240, 255, .22), rgba(123, 47, 255, .28));
             color: #fff;
-            font-size: 17px;
+            font-size: 24px;
             font-weight: 900;
-            letter-spacing: 1px;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
             cursor: pointer;
-            box-shadow: 0 4px 0 var(--green-dark);
+            box-shadow:
+                0 6px 0 rgba(0, 180, 200, .85),
+                0 0 26px rgba(0, 240, 255, .35),
+                0 18px 34px rgba(0, 0, 0, .5);
+            text-shadow: 0 0 14px rgba(0, 240, 255, .8);
             transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+            -webkit-tap-highlight-color: transparent;
         }
-        .btn-green:hover { filter: brightness(1.07); }
-        .btn-green:active {
-            transform: translateY(4px);
-            box-shadow: 0 0 0 var(--green-dark);
-        }
-
-        /* ---------- Квиз ---------- */
-        .back-link {
-            background: none; border: none;
-            color: var(--blue);
-            font-size: 15px; font-weight: 800;
-            cursor: pointer; padding: 0 0 18px;
+        .btn-train:hover { filter: brightness(1.18); }
+        .btn-train:active {
+            transform: translateY(5px) scale(.985);
+            box-shadow:
+                0 1px 0 rgba(0, 180, 200, .85),
+                0 0 34px rgba(0, 240, 255, .55);
         }
 
-        .quiz-progress {
-            height: 16px;
-            background: var(--card);
-            border: 2px solid var(--card-border);
-            border-radius: 999px;
-            overflow: hidden;
-            margin-bottom: 30px;
+        .train-cost {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 10px;
         }
-        .quiz-progress-fill {
-            height: 100%; width: 33%;
-            background: var(--green);
-            border-radius: 999px;
-            transition: width .4s ease;
-        }
+        .train-cost b { color: var(--magenta); }
 
-        .quiz-title { font-size: 24px; font-weight: 900; margin: 0 0 8px; }
-        .quiz-hint { color: var(--muted); font-size: 14px; font-weight: 700; margin: 0 0 22px; }
-
-        .answer-btn {
+        /* ---------- Всплывающее окно ---------- */
+        .overlay {
+            position: fixed; inset: 0;
+            background: rgba(3, 3, 10, .72);
+            backdrop-filter: blur(3px);
             display: flex;
             align-items: center;
-            gap: 14px;
-            width: 100%;
-            padding: 16px 18px;
-            margin-bottom: 12px;
-            background: var(--card);
-            border: 2px solid var(--card-border);
-            border-bottom-width: 5px;
-            border-radius: 16px;
-            color: var(--text);
-            font-size: 17px;
-            font-weight: 800;
-            font-family: ui-monospace, "SF Mono", Consolas, monospace;
-            text-align: left;
-            cursor: pointer;
-            transition: transform .08s ease, border-color .15s ease, background .15s ease;
-        }
-        .answer-btn:hover { border-color: var(--muted); }
-        .answer-btn:active { transform: translateY(3px); border-bottom-width: 2px; }
-        .answer-btn .num {
-            font-family: inherit;
-            min-width: 32px; height: 32px;
-            border: 2px solid var(--card-border);
-            border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 14px; color: var(--muted);
-        }
-        .answer-btn.correct {
-            background: rgba(88, 204, 2, .18);
-            border-color: var(--green);
-            color: #b8f28a;
-        }
-        .answer-btn.wrong {
-            background: rgba(255, 75, 75, .16);
-            border-color: var(--red);
-            color: #ffb3b3;
-            animation: shake .35s ease;
-        }
-        .answer-btn:disabled { pointer-events: none; opacity: .85; }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-8px); }
-            50% { transform: translateX(8px); }
-            75% { transform: translateX(-5px); }
-        }
-
-        /* ---------- Анимация +50 XP ---------- */
-        .plus50 {
-            position: fixed;
-            left: 50%; top: 38%;
-            transform: translate(-50%, -50%);
-            font-size: 44px;
-            font-weight: 900;
-            color: var(--yellow);
-            text-shadow: 0 4px 0 rgba(0,0,0,.35), 0 0 30px rgba(255,200,0,.45);
+            justify-content: center;
+            padding: 22px;
             opacity: 0;
             pointer-events: none;
-            z-index: 50;
+            transition: opacity .25s ease;
+            z-index: 100;
         }
-        .plus50.show { animation: plus50fly 1.2s ease forwards; }
+        .overlay.show { opacity: 1; pointer-events: auto; }
 
-        @keyframes plus50fly {
-            0%   { opacity: 0; transform: translate(-50%, -30%) scale(.6); }
-            20%  { opacity: 1; transform: translate(-50%, -60%) scale(1.15); }
-            70%  { opacity: 1; transform: translate(-50%, -110%) scale(1); }
-            100% { opacity: 0; transform: translate(-50%, -160%) scale(1); }
+        .popup {
+            width: 100%;
+            max-width: 360px;
+            background: linear-gradient(170deg, #181830, #0d0d20);
+            border: 2px solid var(--magenta);
+            border-radius: 24px;
+            box-shadow: 0 0 34px rgba(255, 46, 196, .45), 0 24px 50px rgba(0,0,0,.6);
+            padding: 28px 22px 22px;
+            text-align: center;
+            transform: translateY(18px) scale(.94);
+            transition: transform .25s ease;
+        }
+        .overlay.show .popup { transform: translateY(0) scale(1); }
+
+        .popup-emoji { font-size: 58px; margin-bottom: 12px; }
+        .popup-text {
+            font-size: 20px;
+            font-weight: 900;
+            line-height: 1.35;
+            margin: 0 0 8px;
+        }
+        .popup-sub {
+            color: var(--yellow);
+            font-size: 22px;
+            font-weight: 900;
+            text-shadow: 0 0 14px rgba(255, 230, 0, .55);
+            margin: 0 0 20px;
         }
 
-        /* ---------- Красная плашка «Ошибка» ---------- */
-        .error-banner {
-            position: fixed;
-            left: 0; right: 0; bottom: 0;
-            background: #3d1f1f;
-            border-top: 2px solid var(--red);
-            padding: 20px;
-            transform: translateY(110%);
-            transition: transform .3s ease;
-            z-index: 60;
+        .btn-close {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(90deg, var(--magenta), var(--violet));
+            color: #fff;
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 0 rgba(160, 20, 110, .9), 0 0 18px rgba(255, 46, 196, .4);
+            transition: transform .08s ease, box-shadow .08s ease;
         }
-        .error-banner.show { transform: translateY(0); }
-        .error-banner-inner {
-            max-width: 480px; margin: 0 auto;
-            display: flex; align-items: center; gap: 14px;
-        }
-        .error-icon {
-            width: 48px; height: 48px; flex: none;
-            border-radius: 50%;
-            background: var(--red);
-            box-shadow: 0 3px 0 var(--red-dark);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 26px; font-weight: 900; color: #fff;
-        }
-        .error-text { font-size: 20px; font-weight: 900; color: #ff8a8a; }
-        .error-sub { font-size: 14px; font-weight: 700; color: #d9a0a0; }
-
-        .loading { color: var(--muted); font-weight: 700; font-size: 14px; margin-top: 10px; }
+        .btn-close:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(160, 20, 110, .9); }
     </style>
 </head>
 <body>
     <div class="wrap">
 
-        <!-- Экран профиля -->
-        <section id="profile-screen" class="screen">
-            <div class="topbar">
-                <div class="logo">🎓 Edu<span>Bot</span></div>
-                <div class="xp-pill">⭐ <span id="xp-pill-value">0</span> XP</div>
+        <!-- Шапка: аватарка и никнейм -->
+        <header class="header">
+            <div class="avatar">🥷</div>
+            <div>
+                <h1 class="nickname" id="nickname">Игрок</h1>
+                <p class="subnick">Cyber RPG</p>
+            </div>
+            <div class="online-dot">Online</div>
+        </header>
+
+        <!-- Карточка статистики -->
+        <main class="stats-card">
+            <h2 class="rpg-title">// Статистика бойца //</h2>
+
+            <div class="stat-row">
+                <span class="stat-label">Уровень</span>
+                <span class="stat-value" id="level-value">Уровень: 1</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Опыт</span>
+                <span class="stat-value xp" id="xp-value">Опыт: 0 XP</span>
             </div>
 
-            <div class="profile-card">
-                <div class="avatar">🦉</div>
-                <p class="user-name" id="user-name">Ученик</p>
-                <p class="user-sub">Продолжай в том же духе!</p>
-
-                <div class="xp-label">Твой опыт</div>
-                <div class="xp-value" id="xp-value">0</div>
-
-                <div class="progress-track">
-                    <div class="progress-fill" id="progress-fill"></div>
-                </div>
-                <p class="loading" id="loading">Загружаем твой прогресс…</p>
+            <div class="energy-head">
+                <span class="energy-label">⚡ Энергия</span>
+                <span class="energy-text" id="energy-text">100/100</span>
+            </div>
+            <div class="energy-track">
+                <div class="energy-fill" id="energy-fill"></div>
             </div>
 
-            <button class="btn-green" id="start-quiz-btn">Начать квиз</button>
-        </section>
+            <p class="hint">Тренируйся, чтобы прокачивать навыки. Каждая тренировка требует энергии и даёт опыт.</p>
+        </main>
 
-        <!-- Экран квиза -->
-        <section id="quiz-screen" class="screen hidden">
-            <button class="back-link" id="back-btn">← Назад к профилю</button>
-
-            <div class="quiz-progress">
-                <div class="quiz-progress-fill"></div>
-            </div>
-
-            <h1 class="quiz-title">Как создать список в Python?</h1>
-            <p class="quiz-hint">Выбери правильный вариант ответа</p>
-
-            <button class="answer-btn" data-correct="false">
-                <span class="num">1</span><span>(1, 2, 3)</span>
-            </button>
-            <button class="answer-btn" data-correct="true">
-                <span class="num">2</span><span>[1, 2, 3]</span>
-            </button>
-            <button class="answer-btn" data-correct="false">
-                <span class="num">3</span><span>{1: 2}</span>
-            </button>
-        </section>
+        <!-- Кнопка тренировки -->
+        <div class="train-area">
+            <button class="btn-train" id="train-btn">ТРЕНИРОВАТЬСЯ</button>
+            <p class="train-cost">Стоимость: <b>−10 энергии</b> · Награда: <b>+50 XP</b></p>
+        </div>
 
     </div>
 
-    <div class="plus50" id="plus50">+50 XP</div>
-
-    <div class="error-banner" id="error-banner">
-        <div class="error-banner-inner">
-            <div class="error-icon">✕</div>
-            <div>
-                <div class="error-text">Ошибка</div>
-                <div class="error-sub">Неправильный ответ. Попробуй ещё раз!</div>
-            </div>
+    <!-- Всплывающее окно после тренировки -->
+    <div class="overlay" id="popup-overlay">
+        <div class="popup">
+            <div class="popup-emoji">💪</div>
+            <p class="popup-text">Вы прошли тренировку! Получено 50 XP</p>
+            <p class="popup-sub">+50 XP ⭐</p>
+            <button class="btn-close" id="popup-close-btn">Отлично</button>
         </div>
     </div>
 
     <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-        if (tg.ready) tg.ready();
-
         const API_URL = "https://my-edu-bot-db0j.onrender.com";
 
-        // ID пользователя из Telegram (0 — если открыли не в Telegram, для теста)
-        const userId = tg.initDataUnsafe?.user?.id || 0;
-        const userName = tg.initDataUnsafe?.user?.first_name || "Ученик";
+        // --- Универсальное определение пользователя (кросс-платформенно) ---
+        // Внутри Telegram берём настоящий ID, в обычном браузере — тестовый.
+        const tg = window.Telegram && Telegram.WebApp ? Telegram.WebApp : null;
 
-        const XP_PER_QUIZ = 50;
+        let userId;
+        let userName = "Игрок";
 
-        let currentXp = 0;
-
-        const profileScreen = document.getElementById('profile-screen');
-        const quizScreen = document.getElementById('quiz-screen');
-        const xpValue = document.getElementById('xp-value');
-        const xpPillValue = document.getElementById('xp-pill-value');
-        const progressFill = document.getElementById('progress-fill');
-        const loadingEl = document.getElementById('loading');
-        const plus50El = document.getElementById('plus50');
-        const errorBanner = document.getElementById('error-banner');
-        const answerBtns = document.querySelectorAll('.answer-btn');
-
-        document.getElementById('user-name').innerText = userName;
-
-        function showScreen(screen) {
-            profileScreen.classList.toggle('hidden', screen !== profileScreen);
-            quizScreen.classList.toggle('hidden', screen !== quizScreen);
-            // Перезапускаем анимацию появления
-            screen.style.animation = 'none';
-            void screen.offsetWidth;
-            screen.style.animation = '';
+        if (window.Telegram && Telegram.WebApp.initDataUnsafe?.user) {
+            userId = Telegram.WebApp.initDataUnsafe.user.id;
+            userName = Telegram.WebApp.initDataUnsafe.user.first_name || userName;
+        } else {
+            // Открыто не в Telegram (браузер / будущие платформы) — отладочный ID
+            userId = 123456789;
         }
 
-        function renderXp() {
-            xpValue.innerText = currentXp;
-            xpPillValue.innerText = currentXp;
-            // Мини-прогресс: 200 XP = полный круг уровня
-            progressFill.style.width = Math.min((currentXp % 200) / 200 * 100, 100) + '%';
+        if (tg) {
+            tg.expand();
+            if (tg.ready) tg.ready();
         }
 
-        async function loadXp() {
-            loadingEl.style.display = 'block';
+        // --- Состояние игрока (пока только отображение) ---
+        let level = 1;
+        let xp = 0;
+        let energy = 100;
+        let maxEnergy = 100;
+
+        const TRAIN_ENERGY_COST = 10;
+        const TRAIN_XP_REWARD = 50;
+
+        const levelEl = document.getElementById('level-value');
+        const xpEl = document.getElementById('xp-value');
+        const energyTextEl = document.getElementById('energy-text');
+        const energyFillEl = document.getElementById('energy-fill');
+        const nicknameEl = document.getElementById('nickname');
+        const overlayEl = document.getElementById('popup-overlay');
+
+        nicknameEl.innerText = userName;
+
+        function renderStats() {
+            levelEl.innerText = `Уровень: ${level}`;
+            xpEl.innerText = `Опыт: ${xp} XP`;
+            energyTextEl.innerText = `${energy}/${maxEnergy}`;
+            const percent = maxEnergy > 0 ? (energy / maxEnergy) * 100 : 0;
+            energyFillEl.style.width = percent + '%';
+            energyFillEl.classList.toggle('low', percent <= 30);
+        }
+
+        // Загружаем профиль с бэкенда (если API недоступно — остаются дефолты выше)
+        async function loadProfile() {
             try {
-                const res = await fetch(API_URL + '/api/get_xp?user_id=' + userId);
+                const res = await fetch(API_URL + '/api/get_profile?user_id=' + userId);
                 const data = await res.json();
-                currentXp = data.xp || 0;
+                level = data.level ?? level;
+                xp = data.xp ?? xp;
+                energy = data.energy ?? energy;
+                maxEnergy = data.max_energy ?? maxEnergy;
             } catch (e) {
-                console.error('Не удалось загрузить XP:', e);
+                console.error('Не удалось загрузить профиль:', e);
             }
-            loadingEl.style.display = 'none';
-            renderXp();
+            renderStats();
         }
 
-        async function saveXp(newXp) {
-            const res = await fetch(API_URL + '/api/save_xp', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ user_id: userId, xp: newXp })
-            });
-            return res.json();
+        function showPopup() {
+            overlayEl.classList.add('show');
         }
 
-        function resetQuiz() {
-            answerBtns.forEach(btn => {
-                btn.classList.remove('correct', 'wrong');
-                btn.disabled = false;
-            });
-            errorBanner.classList.remove('show');
-            plus50El.classList.remove('show');
+        function hidePopup() {
+            overlayEl.classList.remove('show');
         }
 
-        async function checkAnswer(btn) {
-            const isCorrect = btn.dataset.correct === 'true';
-            answerBtns.forEach(b => b.disabled = true);
+        document.getElementById('train-btn').addEventListener('click', () => {
+            // Пока только визуальная механика: серверную логику энергии добавим позже
+            energy = Math.max(0, energy - TRAIN_ENERGY_COST);
+            xp += TRAIN_XP_REWARD;
+            renderStats();
+            showPopup();
 
-            if (isCorrect) {
-                btn.classList.add('correct');
-                if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-
-                currentXp += XP_PER_QUIZ;
-                renderXp();
-                try {
-                    await saveXp(currentXp);
-                } catch (e) {
-                    console.error('Не удалось сохранить XP:', e);
-                }
-
-                plus50El.classList.add('show');
-
-                setTimeout(async () => {
-                    resetQuiz();
-                    showScreen(profileScreen);
-                    await loadXp();
-                }, 1300);
-            } else {
-                btn.classList.add('wrong');
-                if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
-
-                errorBanner.classList.add('show');
-
-                setTimeout(async () => {
-                    resetQuiz();
-                    showScreen(profileScreen);
-                    await loadXp();
-                }, 1500);
+            if (tg && tg.HapticFeedback) {
+                tg.HapticFeedback.notificationOccurred('success');
             }
-        }
-
-        document.getElementById('start-quiz-btn').addEventListener('click', () => {
-            resetQuiz();
-            showScreen(quizScreen);
-            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
         });
 
-        document.getElementById('back-btn').addEventListener('click', () => {
-            resetQuiz();
-            showScreen(profileScreen);
+        document.getElementById('popup-close-btn').addEventListener('click', hidePopup);
+        overlayEl.addEventListener('click', (e) => {
+            if (e.target === overlayEl) hidePopup();
         });
 
-        answerBtns.forEach(btn => {
-            btn.addEventListener('click', () => checkAnswer(btn));
-        });
-
-        // Первоначальная загрузка XP с бэкенда
-        loadXp();
+        renderStats();
+        loadProfile();
     </script>
 </body>
 </html>
