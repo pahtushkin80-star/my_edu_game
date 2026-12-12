@@ -362,9 +362,9 @@
     <!-- Всплывающее окно после тренировки -->
     <div class="overlay" id="popup-overlay">
         <div class="popup">
-            <div class="popup-emoji">💪</div>
-            <p class="popup-text">Вы прошли тренировку! Получено 50 XP</p>
-            <p class="popup-sub">+50 XP ⭐</p>
+            <div class="popup-emoji" id="popup-emoji">💪</div>
+            <p class="popup-text" id="popup-text">Вы прошли тренировку! Получено 50 XP</p>
+            <p class="popup-sub" id="popup-sub">+50 XP ⭐</p>
             <button class="btn-close" id="popup-close-btn">Отлично</button>
         </div>
     </div>
@@ -392,14 +392,11 @@
             if (tg.ready) tg.ready();
         }
 
-        // --- Состояние игрока (пока только отображение) ---
+        // --- Состояние игрока (всегда из ответа сервера, не прибавляем локально) ---
         let level = 1;
         let xp = 0;
         let energy = 100;
         let maxEnergy = 100;
-
-        const TRAIN_ENERGY_COST = 10;
-        const TRAIN_XP_REWARD = 50;
 
         const levelEl = document.getElementById('level-value');
         const xpEl = document.getElementById('xp-value');
@@ -407,6 +404,10 @@
         const energyFillEl = document.getElementById('energy-fill');
         const nicknameEl = document.getElementById('nickname');
         const overlayEl = document.getElementById('popup-overlay');
+        const popupEmojiEl = document.getElementById('popup-emoji');
+        const popupTextEl = document.getElementById('popup-text');
+        const popupSubEl = document.getElementById('popup-sub');
+        const trainBtn = document.getElementById('train-btn');
 
         nicknameEl.innerText = userName;
 
@@ -434,7 +435,10 @@
             renderStats();
         }
 
-        function showPopup() {
+        function showPopup(emoji, text, sub) {
+            popupEmojiEl.innerText = emoji;
+            popupTextEl.innerText = text;
+            popupSubEl.innerText = sub;
             overlayEl.classList.add('show');
         }
 
@@ -442,15 +446,33 @@
             overlayEl.classList.remove('show');
         }
 
-        document.getElementById('train-btn').addEventListener('click', () => {
-            // Пока только визуальная механика: серверную логику энергии добавим позже
-            energy = Math.max(0, energy - TRAIN_ENERGY_COST);
-            xp += TRAIN_XP_REWARD;
-            renderStats();
-            showPopup();
+        // Тренировка: цифры на экране берём только из ответа сервера
+        trainBtn.addEventListener('click', async () => {
+            trainBtn.disabled = true;
+            try {
+                const res = await fetch(API_URL + '/api/train', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_id: userId })
+                });
+                const data = await res.json();
 
-            if (tg && tg.HapticFeedback) {
-                tg.HapticFeedback.notificationOccurred('success');
+                if (data.status === 'error') {
+                    showPopup('⚡', 'Энергия закончилась!', data.message || 'Недостаточно энергии');
+                    if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+                } else {
+                    level = data.level;
+                    xp = data.xp;
+                    energy = data.energy;
+                    renderStats();
+                    showPopup('💪', 'Вы прошли тренировку! Получено 50 XP', '+50 XP ⭐');
+                    if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+                }
+            } catch (e) {
+                console.error('Не удалось выполнить тренировку:', e);
+                showPopup('⚠️', 'Ошибка сети', 'Попробуй ещё раз позже');
+            } finally {
+                trainBtn.disabled = false;
             }
         });
 
