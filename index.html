@@ -19,7 +19,7 @@
             --success: #27AE60;
             --error: #E74C3C;
             
-            --header-h: 64px;
+            --header-h: 104px;
             --footer-h: 75px;
             --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
             --btn-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
@@ -49,6 +49,25 @@
         .header-left { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 16px; color: var(--text-main); }
         .header-avatar { width: 36px; height: 36px; border-radius: 12px; background: white; box-shadow: var(--card-shadow); display: flex; align-items: center; justify-content: center; font-size: 20px; }
         .header-lvl { background: var(--accent); color: white; padding: 4px 10px; border-radius: 8px; font-weight: 900; font-size: 14px; box-shadow: var(--btn-shadow); }
+        .header-btn { background: rgba(255,255,255,0.7); border: none; border-radius: 12px; padding: 6px 10px; font-weight: 700; font-size: 12px; color: var(--text-main); cursor: pointer; white-space: nowrap; }
+        .header-bonus { background: var(--accent); border: none; border-radius: 12px; padding: 8px 12px; font-weight: 800; font-size: 13px; color: white; box-shadow: var(--btn-shadow); cursor: pointer; white-space: nowrap; }
+        .header-left-col { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+        .tg-avatar { width: 40px; height: 40px; border-radius: 20px; background: white; box-shadow: var(--card-shadow); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: var(--text-main); overflow: hidden; background-size: cover; background-position: center; flex-shrink: 0; }
+
+        /* Дашборд: аватар, имя, уровень */
+        .character-avatar { width: 160px; height: 160px; border-radius: 80px; background: white; box-shadow: 0 16px 32px rgba(0,0,0,0.12); display: flex; align-items: center; justify-content: center; font-size: 80px; animation: float 4s ease-in-out infinite; margin-top: 10px; }
+        .home-name { font-size: 20px; font-weight: 800; color: var(--text-main); }
+        .customize-btn { background: rgba(255,255,255,0.8); border: 2px solid var(--accent); border-radius: 14px; padding: 10px 18px; font-weight: 800; font-size: 14px; color: var(--text-main); cursor: pointer; }
+        .coins-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.85); border-radius: 14px; padding: 8px 14px; font-weight: 800; font-size: 16px; color: var(--text-main); box-shadow: var(--card-shadow); margin-bottom: 16px; }
+
+        /* Магазин персонажей */
+        .shop-item { display: flex; align-items: center; justify-content: space-between; width: 100%; background: var(--card-bg); border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: var(--card-shadow); }
+        .shop-info { display: flex; align-items: center; gap: 12px; }
+        .shop-emoji { font-size: 36px; }
+        .shop-name { font-weight: 800; font-size: 16px; color: var(--text-main); }
+        .shop-btn { border: none; border-radius: 12px; padding: 10px 14px; font-weight: 800; font-size: 13px; cursor: pointer; background: var(--accent); color: white; }
+        .shop-btn:disabled { background: #D1D8E0; color: #667085; cursor: not-allowed; }
+        .shop-btn.current { background: var(--success); }
 
         /* ---------- Tab Bar ---------- */
         .app-nav {
@@ -126,11 +145,11 @@
         .sphere-arrow { font-size: 20px; color: var(--accent); }
 
         /* ---------- Overlays ---------- */
-        .full-screen { position: fixed; inset: 0; background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom)); z-index: 2000; display: none; flex-direction: column; padding: 24px 20px; }
+        .full-screen { position: fixed; inset: 0; background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom)); z-index: 2000; display: none; flex-direction: column; padding: 24px 20px; overflow-y: auto; }
         .full-screen.active { display: flex; }
         .close-btn { background: var(--text-main); color: white; border: none; border-radius: 14px; padding: 12px 20px; font-weight: 700; cursor: pointer; margin-bottom: 30px; width: fit-content; }
 
-        .lessons-path { position: relative; display: flex; flex-direction: column; align-items: center; gap: 48px; padding: 20px 0; overflow-y: auto; }
+        .lessons-path { position: relative; display: flex; flex-direction: column; align-items: center; gap: 48px; padding: 20px 0; overflow-y: auto; flex: 1; min-height: 0; width: 100%; }
         .lesson-step { display: flex; flex-direction: column; align-items: center; width: 100%; }
         .lesson-node {
             width: 80px; height: 80px; border-radius: 40px; display: flex; align-items: center; justify-content: center;
@@ -140,6 +159,10 @@
         .lesson-node.available { background: var(--accent); animation: pulse 2s infinite; }
         .lesson-node.locked { background: #D1D8E0; color: #95A5A6; cursor: not-allowed; }
         .lesson-label { margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--text-main); text-align: center; }
+
+        .path-header { display: flex; align-items: center; gap: 12px; width: 100%; margin-bottom: 12px; flex-wrap: wrap; }
+        .path-header .close-btn { margin-bottom: 0; }
+        .lessons-empty { color: var(--text-muted); font-weight: 700; text-align: center; padding: 24px; }
 
         @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.4); } 70% { box-shadow: 0 0 0 20px rgba(243, 156, 18, 0); } 100% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0); } }
 
@@ -155,6 +178,15 @@
         .practice-btn { width: 100%; padding: 20px; border-radius: 18px; border: none; background: var(--success); color: white; font-weight: 800; font-size: 18px; cursor: pointer; box-shadow: 0 6px 0 #1E8449; transition: all 0.1s; }
         .practice-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #1E8449; }
 
+        /* Два этапа урока: теория → вопрос */
+        .stage-next-btn { width: 100%; padding: 20px; border-radius: 18px; border: none; background: var(--accent); color: white; font-weight: 800; font-size: 18px; cursor: pointer; box-shadow: 0 6px 0 #C87F0A; transition: all 0.1s; }
+        .stage-next-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #C87F0A; }
+        .back-theory-btn { background: transparent; border: none; color: var(--text-muted); font-weight: 700; font-size: 14px; padding: 8px 0; margin-bottom: 12px; cursor: pointer; }
+        .lesson-result { margin-top: 20px; padding: 16px; border-radius: 16px; text-align: center; font-weight: 800; font-size: 16px; }
+        .lesson-result.ok { background: #E8F5E9; color: var(--success); }
+        .lesson-result.err { background: #FFEBEE; color: var(--error); }
+        .path-btn { width: 100%; margin-top: 16px; padding: 16px; border-radius: 16px; border: none; background: var(--accent); color: white; font-weight: 800; font-size: 16px; cursor: pointer; }
+
         /* ---------- Modals ---------- */
         .modal { position: fixed; inset: 0; background: rgba(26, 43, 76, 0.6); backdrop-filter: blur(4px); z-index: 3000; display: none; align-items: center; justify-content: center; padding: 20px; }
         .modal.active { display: flex; }
@@ -164,26 +196,29 @@
 </head>
 <body>
     <header class="app-header">
-        <div class="header-left">
-            <div class="header-avatar">🥷</div>
-            <span id="header-name">Игрок</span>
+        <div class="header-left-col">
+            <div class="tg-avatar" id="tg-avatar">👤</div>
+            <button class="header-btn" onclick="showModal('🛍️', 'Курсы партнёров', 'Раздел скоро появится')">🛍️ Курсы партнёров</button>
         </div>
-        <div class="header-lvl" id="header-lvl">LVL 1</div>
+        <button class="header-bonus" onclick="showModal('🎁', 'Бонус LVL', 'Награды за уровень скоро появятся')">Бонус LVL</button>
     </header>
 
     <div class="app-content">
-        <!-- КАРТА (Главная) -->
-        <section id="tab-map" class="screen active">
-            <div class="xp-card">
-                <div class="xp-info">
-                    <span>ПРОГРЕСС ОПЫТА</span>
-                    <span id="xp-counter">0 / 100 XP</span>
-                </div>
-                <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
-            </div>
-
+        <!-- ГЛАВНАЯ (Дашборд) -->
+        <section id="tab-home" class="screen active">
             <div class="character-section">
-                <div class="character-placeholder">👤</div>
+                <div class="coins-badge">🪙 <span id="coins-counter">0</span></div>
+                <div class="character-avatar" id="home-avatar">🤖</div>
+                <div class="home-name" id="home-character">Робот</div>
+                <button class="customize-btn" onclick="openShop()">Кастомизировать</button>
+                <div class="header-lvl" id="home-lvl">LVL 1</div>
+                <div class="xp-card" style="margin-bottom:0">
+                    <div class="xp-info">
+                        <span>ПРОГРЕСС ОПЫТА</span>
+                        <span id="xp-counter">0 / 100 XP</span>
+                    </div>
+                    <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+                </div>
                 <button class="btn-main" onclick="switchTab('tab-spheres')">В ПУТЬ</button>
             </div>
         </section>
@@ -236,17 +271,17 @@
     </div>
 
     <nav class="app-nav">
-        <div class="nav-item active" data-tab="tab-map">
+        <div class="nav-item active" data-tab="tab-home">
             <span class="nav-icon">🏠</span>
+            <span>ГЛАВНАЯ</span>
+        </div>
+        <div class="nav-item" data-tab="tab-spheres">
+            <span class="nav-icon">🗺️</span>
             <span>КАРТА</span>
         </div>
         <div class="nav-item" data-tab="tab-tasks">
             <span class="nav-icon">🎯</span>
             <span>ЗАДАНИЯ</span>
-        </div>
-        <div class="nav-item" data-tab="tab-spheres">
-            <span class="nav-icon">🧭</span>
-            <span>ПУТИ</span>
         </div>
         <div class="nav-item" data-tab="tab-leaders">
             <span class="nav-icon">🏆</span>
@@ -256,8 +291,10 @@
 
     <!-- Overlays -->
     <div id="overlay-map" class="full-screen">
-        <button class="close-btn" onclick="closeOverlay('overlay-map')">← НАЗАД</button>
-        <h1 id="path-title" style="margin:0 0 30px">Твой путь</h1>
+        <div class="path-header">
+            <button class="close-btn" onclick="changePath()">← Сменить путь</button>
+            <h1 id="path-title" style="margin:0">Твой путь</h1>
+        </div>
         <div class="lessons-path" id="lessons-path"></div>
     </div>
 
@@ -265,15 +302,30 @@
         <button class="close-btn" onclick="closeOverlay('overlay-lesson')">← НАЗАД</button>
         <div class="lesson-card">
             <h2 id="lesson-title" style="margin-top:0">Урок</h2>
-            <div id="theory-content" class="theory-box"></div>
-            <div id="quiz-area">
+
+            <!-- Этап 1: только теория и кнопка перехода -->
+            <div id="stage-theory">
+                <div id="theory-content" class="theory-box"></div>
+                <button id="stage-next-btn" class="stage-next-btn" onclick="showQuizStage()">Пройти тест</button>
+            </div>
+
+            <!-- Этап 2: вопрос, варианты и результат -->
+            <div id="stage-quiz" style="display:none">
+                <button class="back-theory-btn" onclick="showTheoryStage()">← Вернуться к теории</button>
                 <p id="quiz-q" class="quiz-title" style="margin-bottom:15px"></p>
                 <div id="quiz-opts"></div>
-                <div id="practice-area" style="display:none">
-                    <button class="practice-btn" onclick="completePractice()">Я ВЫПОЛНИЛ!</button>
-                </div>
+                <div id="lesson-result" class="lesson-result" style="display:none"></div>
             </div>
         </div>
+    </div>
+
+    <div id="overlay-shop" class="full-screen">
+        <div class="path-header">
+            <button class="close-btn" style="margin-bottom:0" onclick="closeOverlay('overlay-shop')">← Назад</button>
+            <h1 style="margin:0">Кастомизация</h1>
+            <span class="coins-badge" style="margin:0 0 0 auto">🪙 <span id="shop-coins">0</span></span>
+        </div>
+        <div id="shop-list" style="width:100%"></div>
     </div>
 
     <div class="modal" id="modal">
@@ -288,12 +340,22 @@
     <script>
         const API_URL = "https://my-edu-bot-db0j.onrender.com";
         const tg = window.Telegram?.WebApp;
-        const userId = tg?.initDataUnsafe?.user?.id || 123456789;
-        const userName = tg?.initDataUnsafe?.user?.first_name || "Игрок";
+        const tgUser = tg?.initDataUnsafe?.user;
+        const userId = tgUser?.id || 123456789;
+        const userName = tgUser?.first_name || "Игрок";
+        const userPhoto = tgUser?.photo_url || "";
+
+        // Персонажи для кастомизации (цены должны совпадать с сервером)
+        const CHARACTERS = {
+            robot: { name: "Робот", emoji: "🤖", price: 0 },
+            cat: { name: "Котик", emoji: "🐱", price: 50 },
+            fox: { name: "Лис", emoji: "🦊", price: 100 },
+            alien: { name: "Пришелец", emoji: "👾", price: 150 },
+        };
 
         if (tg) { tg.expand(); tg.ready(); }
 
-        let state = { level: 1, xp: 0, lessons: [], currentLesson: null, currentPath: '' };
+        let state = { level: 1, xp: 0, coins: 0, characterId: 'robot', ownedCharacters: ['robot'], paths: null, lessons: [], currentLesson: null, currentPath: '' };
 
         // --- Navigation ---
         function switchTab(tabId) {
@@ -324,104 +386,299 @@
                 const res = await fetch(`${API_URL}/api/get_profile?user_id=${userId}`);
                 const data = await res.json();
                 state.level = data.level; state.xp = data.xp;
+                state.coins = data.coins || 0;
+                state.characterId = data.character_id || 'robot';
+                // Инвентарь персонажей: robot есть всегда
+                state.ownedCharacters = Array.isArray(data.owned_characters) && data.owned_characters.length
+                    ? data.owned_characters
+                    : ['robot'];
                 renderProfile();
             } catch (e) { console.error(e); }
         }
 
+        // Аватар из Telegram в шапке; если фото нет — первая буква имени
+        function renderTgAvatar() {
+            const el = document.getElementById('tg-avatar');
+            if (userPhoto) {
+                el.innerText = '';
+                el.style.backgroundImage = `url("${userPhoto}")`;
+            } else {
+                el.style.backgroundImage = 'none';
+                el.innerText = (userName || 'Игрок').trim().charAt(0).toUpperCase() || '👤';
+            }
+        }
+
         function renderProfile() {
-            document.getElementById('header-name').innerText = userName;
-            document.getElementById('header-lvl').innerText = `LVL ${state.level}`;
+            renderTgAvatar();
+            const character = CHARACTERS[state.characterId] || CHARACTERS.robot;
+            document.getElementById('home-avatar').innerText = character.emoji;
+            document.getElementById('home-character').innerText = character.name;
+            document.getElementById('home-lvl').innerText = `LVL ${state.level}`;
+            document.getElementById('coins-counter').innerText = String(state.coins);
+            document.getElementById('shop-coins').innerText = String(state.coins);
             const target = state.level * 100;
             document.getElementById('xp-counter').innerText = `${state.xp} / ${target} XP`;
             document.getElementById('xp-fill').style.width = `${Math.min(100, (state.xp / target) * 100)}%`;
+            // Если магазин открыт — обновляем кнопки
+            if (document.getElementById('overlay-shop').style.display === 'flex') renderShop();
         }
 
+        // --- Магазин / кастомизация ---
+        function openShop() {
+            renderShop();
+            document.getElementById('overlay-shop').style.display = 'flex';
+        }
+
+        function renderShop() {
+            const list = document.getElementById('shop-list');
+            list.innerHTML = '';
+            Object.entries(CHARACTERS).forEach(([id, ch]) => {
+                const item = document.createElement('div');
+                item.className = 'shop-item';
+
+                const info = document.createElement('div');
+                info.className = 'shop-info';
+                const emoji = document.createElement('span');
+                emoji.className = 'shop-emoji';
+                emoji.innerText = ch.emoji;
+                const name = document.createElement('span');
+                name.className = 'shop-name';
+                name.innerText = ch.name;
+                info.appendChild(emoji);
+                info.appendChild(name);
+
+                const btn = document.createElement('button');
+                btn.className = 'shop-btn';
+                const owned = state.ownedCharacters.includes(id);
+                if (id === state.characterId) {
+                    btn.innerText = 'Выбран';
+                    btn.disabled = true;
+                    btn.classList.add('current');
+                } else if (owned) {
+                    // Купленный персонаж — просто выбираем без оплаты
+                    btn.innerText = 'Выбрать';
+                    btn.onclick = () => buyCharacter(id, btn);
+                } else if (state.coins >= ch.price) {
+                    btn.innerText = `Купить за ${ch.price} 🪙`;
+                    btn.onclick = () => buyCharacter(id, btn);
+                } else {
+                    btn.innerText = `Нужно ${ch.price} 🪙`;
+                    btn.disabled = true;
+                }
+
+                item.appendChild(info);
+                item.appendChild(btn);
+                list.appendChild(item);
+            });
+        }
+
+        async function buyCharacter(characterId, btn) {
+            btn.disabled = true;
+            try {
+                const res = await fetch(`${API_URL}/api/buy_character`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        user_id: userId,
+                        character_id: characterId,
+                        price: (CHARACTERS[characterId] || {}).price || 0,
+                    }),
+                });
+                const data = await res.json();
+                if (data.status === 'ok') {
+                    state.coins = data.coins;
+                    state.characterId = data.character_id;
+                    if (Array.isArray(data.owned_characters)) {
+                        state.ownedCharacters = data.owned_characters;
+                    }
+                    renderProfile();
+                    showModal('✨', 'Персонаж выбран', `${CHARACTERS[characterId].name} теперь с тобой`);
+                } else {
+                    showModal('🪙', 'Не хватает монет', data.message || 'Попробуй позже');
+                    renderShop();
+                }
+            } catch (e) {
+                console.error(e);
+                btn.disabled = false;
+            }
+        }
+
+        // Загрузить три пути с сервера (и список уроков в них)
+        async function loadPaths(force = false) {
+            if (state.paths && !force) return state.paths;
+            const res = await fetch(`${API_URL}/api/paths?sphere_id=ai&user_id=${userId}`);
+            const data = await res.json();
+            state.paths = data.paths || [];
+            return state.paths;
+        }
+
+        // Вернуться к экрану выбора пути
+        function changePath() {
+            closeOverlay('overlay-map');
+            closeOverlay('overlay-lesson');
+            switchTab('tab-spheres');
+        }
+
+        // Открыть дорожку выбранного пути сразу, без второго выбора
         async function openPath(pathId) {
             state.currentPath = pathId;
-            const titles = { 'beginner': 'Новичок', 'intermediate': 'Средний', 'advanced': 'Продвинутый' };
-            document.getElementById('path-title').innerText = titles[pathId];
+            document.getElementById('path-title').innerText = '';
+            const container = document.getElementById('lessons-path');
+            container.innerHTML = '<div class="lessons-empty">Загрузка...</div>';
             document.getElementById('overlay-map').style.display = 'flex';
-            await loadLessons(pathId);
-        }
-
-        async function loadLessons(pathId) {
             try {
-                const res = await fetch(`${API_URL}/api/lessons?path_id=${pathId}&user_id=${userId}`);
-                state.lessons = await res.json();
-                const container = document.getElementById('lessons-path'); 
-                container.innerHTML = '';
-                const firstIdx = state.lessons.findIndex(l => !l.is_completed);
-                
-                state.lessons.forEach((l, i) => {
-                    const isLocked = i > firstIdx && firstIdx !== -1;
-                    const node = document.createElement('div'); 
-                    node.className = 'lesson-step';
-                    node.innerHTML = `
-                        <button class="lesson-node ${l.is_completed ? 'completed' : isLocked ? 'locked' : 'available'}" 
-                                onclick="${isLocked ? '' : `openLesson(${i})`}">
-                            ${l.is_completed ? '✓' : isLocked ? '🔒' : i+1}
-                        </button>
-                        <div class="lesson-label">${l.title}</div>
-                    `;
-                    container.appendChild(node);
-                });
-            } catch (e) { console.error(e); }
+                await loadPaths(true);
+                renderPath(pathId);
+            } catch (e) {
+                console.error(e);
+                container.innerHTML = '<div class="lessons-empty">Не удалось загрузить уроки</div>';
+            }
         }
 
-        function openLesson(i) {
-            state.currentLesson = state.lessons[i];
-            document.getElementById('lesson-title').innerText = state.currentLesson.title;
-            document.getElementById('theory-content').innerText = state.currentLesson.theory;
-            document.getElementById('quiz-q').innerText = state.currentLesson.question;
-            
-            const optsContainer = document.getElementById('quiz-opts');
-            const practiceArea = document.getElementById('practice-area');
-            
-            optsContainer.innerHTML = '';
-            if (state.currentLesson.task_type === 'quiz') {
-                practiceArea.style.display = 'none';
-                state.currentLesson.options.forEach((opt, idx) => {
+        // Отрисовать дорожку уроков выбранного пути
+        function renderPath(pathId) {
+            const container = document.getElementById('lessons-path');
+            const path = state.paths && state.paths.find(p => p.path_id === pathId);
+            if (!path || !path.lessons || !path.lessons.length) {
+                container.innerHTML = '<div class="lessons-empty">Уроки не найдены</div>';
+                return;
+            }
+            document.getElementById('path-title').innerText = path.title;
+
+            container.innerHTML = '';
+            const lessons = path.lessons;
+            const firstIdx = lessons.findIndex(l => !l.is_completed);
+
+            lessons.forEach((l, i) => {
+                const isLocked = firstIdx !== -1 && i > firstIdx;
+                const node = document.createElement('div');
+                node.className = 'lesson-step';
+
+                const btn = document.createElement('button');
+                btn.className = 'lesson-node ' + (l.is_completed ? 'completed' : isLocked ? 'locked' : 'available');
+                btn.innerText = l.is_completed ? '✓' : isLocked ? '🔒' : String(l.order_index);
+                if (!isLocked) btn.onclick = () => openLesson(pathId, l.id);
+
+                const label = document.createElement('div');
+                label.className = 'lesson-label';
+                label.innerText = l.title;
+
+                node.appendChild(btn);
+                node.appendChild(label);
+                container.appendChild(node);
+            });
+        }
+
+        // Этап 1: теория. Вопрос и варианты скрыты
+        function showTheoryStage() {
+            document.getElementById('stage-theory').style.display = 'block';
+            document.getElementById('stage-quiz').style.display = 'none';
+        }
+
+        // Этап 2: вопрос и варианты ответа. Теория скрыта
+        function showQuizStage() {
+            document.getElementById('stage-theory').style.display = 'none';
+            document.getElementById('stage-quiz').style.display = 'block';
+        }
+
+        async function openLesson(pathId, lessonId) {
+            try {
+                // Полные данные урока (теория, вопрос, варианты)
+                const res = await fetch(`${API_URL}/api/lessons?path_id=${pathId}&user_id=${userId}`);
+                const lessons = await res.json();
+                const lesson = lessons.find(l => l.id === lessonId);
+                if (!lesson) return;
+                state.currentLesson = lesson;
+
+                document.getElementById('lesson-title').innerText = lesson.title;
+                document.getElementById('theory-content').innerText = lesson.theory;
+                document.getElementById('quiz-q').innerText = lesson.question;
+
+                // Текст кнопки перехода зависит от типа урока
+                document.getElementById('stage-next-btn').innerText =
+                    lesson.task_type === 'practice' ? 'Перейти к заданию' : 'Пройти тест';
+
+                const optsContainer = document.getElementById('quiz-opts');
+                optsContainer.innerHTML = '';
+                // Варианты ответа есть и у quiz, и у practice
+                (lesson.options || []).forEach((opt, idx) => {
                     const btn = document.createElement('button');
                     btn.className = 'opt-btn';
                     btn.innerText = opt;
                     btn.onclick = () => checkAnswer(idx, btn);
                     optsContainer.appendChild(btn);
                 });
-            } else {
-                practiceArea.style.display = 'block';
-            }
-            
-            document.getElementById('overlay-lesson').style.display = 'flex';
+
+                // Сброс состояния на этап 1 при каждом открытии урока
+                hideResult();
+                showTheoryStage();
+                document.getElementById('overlay-lesson').style.display = 'flex';
+            } catch (e) { console.error(e); }
+        }
+
+        // Скрыть блок результата и вернуть вариантам исходный вид
+        function hideResult() {
+            const result = document.getElementById('lesson-result');
+            result.style.display = 'none';
+            result.className = 'lesson-result';
+            document.querySelectorAll('#quiz-opts .opt-btn').forEach(b => {
+                b.classList.remove('correct', 'wrong');
+                b.disabled = false;
+            });
+        }
+
+        // Показать результат и кнопку возврата на дорожку
+        function showResult(isOk, text) {
+            const result = document.getElementById('lesson-result');
+            result.className = 'lesson-result ' + (isOk ? 'ok' : 'err');
+            result.innerHTML = '';
+            const msg = document.createElement('div');
+            msg.innerText = text;
+            result.appendChild(msg);
+            const backBtn = document.createElement('button');
+            backBtn.className = 'path-btn';
+            backBtn.innerText = 'К карте пути';
+            backBtn.onclick = returnToPath;
+            result.appendChild(backBtn);
+            result.style.display = 'block';
+        }
+
+        // Вернуться на дорожку уроков и обновить прогресс
+        async function returnToPath() {
+            closeOverlay('overlay-lesson');
+            try {
+                await loadPaths(true);
+                renderPath(state.currentPath);
+            } catch (e) { console.error(e); }
         }
 
         async function checkAnswer(idx, btn) {
-            if (idx === state.currentLesson.correct_option) {
-                btn.classList.add('correct');
-                await finishLesson();
-            } else {
-                btn.classList.add('wrong');
-                showModal('☁️', 'Не совсем так', 'Попробуй еще раз');
-            }
-        }
+            try {
+                const res = await fetch(`${API_URL}/api/complete_lesson`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ user_id: userId, lesson_id: state.currentLesson.id, answer_index: idx })
+                });
+                const data = await res.json();
 
-        async function completePractice() {
-            await finishLesson();
-        }
-
-        async function finishLesson() {
-            const res = await fetch(`${API_URL}/api/complete_lesson`, { 
-                method: 'POST', 
-                headers: {'Content-Type': 'application/json'}, 
-                body: JSON.stringify({user_id: userId, lesson_id: state.currentLesson.id}) 
-            });
-            const data = await res.json();
-            state.xp = data.xp; state.level = data.level;
-            showModal('🎉', 'Отлично!', `+${state.currentLesson.xp_reward} XP получено`);
-            renderProfile();
-            setTimeout(() => { 
-                closeOverlay('overlay-lesson'); 
-                loadLessons(state.currentPath); 
-            }, 1200);
+                if (data.status === 'ok') {
+                    btn.classList.add('correct');
+                    // Блокируем остальные варианты после верного ответа
+                    document.querySelectorAll('#quiz-opts .opt-btn').forEach(b => b.disabled = true);
+                    state.xp = data.xp;
+                    state.level = data.level;
+                    if (typeof data.coins === 'number') state.coins = data.coins;
+                    if (Array.isArray(data.owned_characters)) state.ownedCharacters = data.owned_characters;
+                    renderProfile();
+                    const text = data.xp_added > 0
+                        ? `Верно! +${data.xp_added} XP и +${data.coins_added || 0} 🪙`
+                        : 'Верно! Урок уже пройден';
+                    showResult(true, text);
+                } else {
+                    btn.classList.add('wrong');
+                    showResult(false, data.error || 'Неверно. Попробуй ещё раз');
+                }
+            } catch (e) { console.error(e); }
         }
 
         loadProfile();
